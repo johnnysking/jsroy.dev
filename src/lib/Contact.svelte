@@ -96,7 +96,7 @@
       const data = await response.json();
 
       if (response.ok && data.success) {
-        resultMessage = 'Message envoyé avec succès ! Je vous répondrai bientôt.';
+        resultMessage = 'Message envoyé. Merci pour votre prise de contact.';
         resultType = 'success';
         form.reset();
       } else {

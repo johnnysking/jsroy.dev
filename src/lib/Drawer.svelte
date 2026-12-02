@@ -28,6 +28,7 @@
       focusDialog();
     } else {
       isClosing = true;
+      finishClosing();
     }
   });
 
@@ -70,8 +71,13 @@
     }
   }
 
-  async function handleTransitionEnd(event) {
-    if (event.target !== dialogElement || event.propertyName !== 'right' || !isClosing) {
+  async function finishClosing() {
+    await tick();
+    const slide = dialogElement?.getAnimations().find((animation) => animation.transitionProperty === 'right');
+    if (slide) {
+      await slide.finished.catch(() => {});
+    }
+    if (!isClosing || isOpen) {
       return;
     }
 
@@ -101,7 +107,6 @@
   aria-modal={isOpen || isClosing}
   aria-hidden={!isOpen && !isClosing}
   inert={!isOpen && !isClosing}
-  on:transitionend={handleTransitionEnd}
 >
   <header class="drawer-header">
     <h2 class="drawer-title" id={titleId}>{title}</h2>
