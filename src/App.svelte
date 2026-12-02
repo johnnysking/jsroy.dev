@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from 'svelte';
+  import './editorial.css';
   import Drawer from './lib/Drawer.svelte';
   import Contact from './lib/Contact.svelte';
   import Homepage from './lib/Homepage.svelte';
@@ -9,7 +9,6 @@
 
   let activeDrawer = null;
   let isClosing = false;
-  let isSlowGrid = false;
   let drawerOpener = null;
   let pendingDrawer = null;
   let pendingDrawerOpener = null;
@@ -50,40 +49,36 @@
     isClosing = false;
   }
 
-  function handleDocumentClick(event) {
-    const target = event.target;
-
-    if (target instanceof Element && target.closest('.text-button, .drawer, .mobile-menu, .mobile-menu-toggle, .mobile-menu-overlay')) {
-      return;
-    }
-
-    isSlowGrid = !isSlowGrid;
-  }
-
-  onMount(() => {
-    const previousScrollRestoration = history.scrollRestoration;
-    history.scrollRestoration = 'manual';
-    if (window.location.hash) {
-      history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-    }
-    window.scrollTo(0, 0);
-    document.addEventListener('click', handleDocumentClick);
-
-    return () => {
-      document.removeEventListener('click', handleDocumentClick);
-      history.scrollRestoration = previousScrollRestoration;
-    };
-  });
-
 </script>
 
 <div id="top" class="site-content" inert={activeDrawer !== null} aria-hidden={activeDrawer !== null}>
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
   <SiteHeader onOpenDrawer={openDrawer} />
-  <Homepage slowGrid={isSlowGrid} />
-  <section id="portfolio" class="page-section portfolio-section" aria-labelledby="portfolio-heading">
-    <h2 id="portfolio-heading">Projets sélectionnés</h2>
-    <Portfolio />
-  </section>
+  <main id="main-content" tabindex="-1">
+    <Homepage onContact={(event) => openDrawer('contact', event.currentTarget)} />
+    <section class="practice-section" aria-labelledby="practice-heading">
+      <div class="practice-inner">
+        <div>
+          <h2 id="practice-heading">Des sites pensés pour <em>ceux qui les font vivre.</em></h2>
+          <p>Le développement couvre l’interface publique et les outils pour gérer les œuvres, les produits ou les événements au quotidien.</p>
+        </div>
+        <nav class="practice-links" aria-label="Exemples par type de projet">
+          <a href="#normand-laurin"><strong>Portfolio d’artiste</strong><span>Normand Laurin</span></a>
+          <a href="#centre-art"><strong>Plateforme culturelle</strong><span>Centre d’art d’Argenteuil</span></a>
+          <a href="#lartisane"><strong>Boutique en ligne</strong><span>L’Artisane</span></a>
+        </nav>
+      </div>
+    </section>
+    <section id="portfolio" class="editorial-portfolio" aria-labelledby="portfolio-heading">
+      <div class="portfolio-inner">
+        <h2 id="portfolio-heading">Projets <em>sélectionnés.</em></h2>
+        <Portfolio />
+      </div>
+    </section>
+  </main>
+  <footer class="editorial-footer">
+    <a href="#top">JSROY.dev</a>
+  </footer>
 </div>
 
 <div
