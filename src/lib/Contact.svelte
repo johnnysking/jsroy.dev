@@ -209,7 +209,7 @@
       ></textarea>
     </div>
 
-    <div bind:this={captchaContainer} class="h-captcha" data-captcha="true" aria-label="Vérification de sécurité"></div>
+    <div bind:this={captchaContainer} class="h-captcha" data-captcha="true" data-size="compact" aria-label="Vérification de sécurité"></div>
 
     <button
       type="submit"
