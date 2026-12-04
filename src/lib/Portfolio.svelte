@@ -1,38 +1,51 @@
 <script>
   import projects from './projects.js';
 
+  function hostname(url) {
+    return new URL(url).hostname.replace(/^www\./, '');
+  }
+
+  const previewImages = import.meta.glob('../../assets/previews/*.webp', {
+    eager: true, query: '?url', import: 'default',
+  });
+
+  function preview(id, mode) {
+    return previewImages['../../assets/previews/' + id + '-' + mode + '.webp'];
+  }
+
   const ids = ['normand-laurin', 'centre-art', 'lartisane', 'suzanne-saindon', 'diane-ruest'];
-  const categories = ['Portfolio et blogue', 'Plateforme culturelle', 'Boutique en ligne', 'Portfolio d’artiste', 'Portfolio d’artiste'];
+  const categories = ['WordPress · Portfolio et blogue', 'Shopify · Plateforme culturelle', 'Shopify · Boutique en ligne', 'WordPress · Portfolio', 'HTML, CSS, JavaScript · Portfolio'];
 </script>
 
-<div class="project-index">
-  <nav class="project-picker" aria-label="Index des projets">
-    {#each projects as project, index (project.url)}
-      <a href={'#' + ids[index]}>{project.name}</a>
-    {/each}
-  </nav>
-
-  <div class="project-chapters">
-    {#each projects as project, index (project.url)}
-      <article class="project-display" class:featured-project={index === 0} id={ids[index]} aria-labelledby={ids[index] + '-title'}>
-        <header class="project-heading">
-          <p class="project-category">{categories[index]}</p>
-          <h3 id={ids[index] + '-title'}>{project.name}</h3>
-        </header>
-        <figure class="project-visual" class:project-contain={project.imageFit === 'contain'}>
-          <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
-        </figure>
-        <div class="project-caption">
-          <div class="project-overview">
-            <p>{project.description}</p>
-            <dl class="project-highlight">
-              <dt>Développement</dt>
-              <dd>{project.highlight}</dd>
-            </dl>
+<div class="work-grid">
+  {#each projects as project, index (project.url)}
+    {@const id = ids[index]}
+    {@const desktop = preview(id, 'desktop') ?? project.image}
+    {@const mobile = preview(id, 'mobile')}
+    <article class="work-project" class:featured={index === 0} id={ids[index]} aria-labelledby={ids[index] + '-title'}>
+      <div class="work-preview" class:paired={Boolean(mobile)}>
+        <figure class="work-image">
+          <div class="work-browser-bar" aria-hidden="true">
+            <span class="work-browser-controls"><i></i><i></i><i></i></span>
+            <span>{hostname(project.url)}</span>
           </div>
-          <a class="editorial-pill" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={project.ariaLabel}>Visiter le site</a>
-        </div>
-        <details class="editorial-details">
+          <div class="work-browser-view">
+            <img src={desktop} alt={'Capture sur ordinateur : ' + project.name} loading="lazy" decoding="async" />
+          </div>
+        </figure>
+        {#if mobile}
+          <figure class="work-phone">
+            <img src={mobile} alt={'Capture mobile : ' + project.name} width="780" height="1520" loading="lazy" decoding="async" />
+          </figure>
+        {/if}
+      </div>
+      <div class="work-copy">
+        <p class="work-category">{categories[index]}</p>
+        <h3 id={ids[index] + '-title'}>{project.name}</h3>
+        <p>{project.description}</p>
+        <p class="work-highlight">{project.highlight}</p>
+        <a class="text-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={project.ariaLabel}>Visiter le site</a>
+        <details>
           <summary>Détails du développement</summary>
           <ul>
             {#each project.features as feature}
@@ -40,7 +53,7 @@
             {/each}
           </ul>
         </details>
-      </article>
-    {/each}
-  </div>
+      </div>
+    </article>
+  {/each}
 </div>

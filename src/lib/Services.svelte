@@ -6,7 +6,7 @@
 <div class="services-content">
   <section>
     <h3>Conception et développement Web</h3>
-    <p class="services-intro">J’accompagne mes clients dans la création de sites Web personnalisés, qu’il s’agisse de portfolios, de boutiques en ligne ou de projets sur mesure. Mon approche est centrée sur vos besoins afin de développer une solution qui reflète votre identité et répond réellement à vos objectifs.</p>
+    <p class="services-intro">Conception et développement de sites web adaptés à vos contenus et à vos besoins de gestion. Selon le projet, le travail couvre la structure du site, l’interface publique et les outils d’administration.</p>
   </section>
 
   <section class="services-first-section">
@@ -27,6 +27,6 @@
   </section>
   <div class="services-cta">
     <p>Vous avez un projet en tête?</p>
-    <button type="button" on:click={() => dispatch('contact')}>Me contacter</button>
+    <button type="button" on:click={() => dispatch('contact')}>Contact</button>
   </div>
 </div>

@@ -4,24 +4,14 @@
   import Contact from './lib/Contact.svelte';
   import Homepage from './lib/Homepage.svelte';
   import Portfolio from './lib/Portfolio.svelte';
-  import Services from './lib/Services.svelte';
   import SiteHeader from './lib/SiteHeader.svelte';
 
   let activeDrawer = null;
   let isClosing = false;
   let drawerOpener = null;
-  let pendingDrawer = null;
-  let pendingDrawerOpener = null;
-
   function openDrawer(drawerName, opener) {
     drawerOpener = opener;
     activeDrawer = drawerName;
-  }
-
-  function openContactFromServices() {
-    pendingDrawer = 'contact';
-    pendingDrawerOpener = document.getElementById('contactBtn');
-    closeDrawer();
   }
 
   function closeDrawer() {
@@ -37,14 +27,6 @@
     if (activeDrawer !== drawerName) {
       return;
     }
-    if (pendingDrawer) {
-      activeDrawer = pendingDrawer;
-      drawerOpener = pendingDrawerOpener;
-      pendingDrawer = null;
-      pendingDrawerOpener = null;
-      isClosing = false;
-      return;
-    }
     activeDrawer = null;
     isClosing = false;
   }
@@ -56,28 +38,39 @@
   <SiteHeader onOpenDrawer={openDrawer} />
   <main id="main-content" tabindex="-1">
     <Homepage onContact={(event) => openDrawer('contact', event.currentTarget)} />
-    <section class="practice-section" aria-labelledby="practice-heading">
-      <div class="practice-inner">
-        <div>
-          <h2 id="practice-heading">Des sites pensés pour <em>ceux qui les font vivre.</em></h2>
-          <p>Le développement couvre l’interface publique et les outils pour gérer les œuvres, les produits ou les événements au quotidien.</p>
-        </div>
-        <nav class="practice-links" aria-label="Exemples par type de projet">
-          <a href="#normand-laurin"><strong>Portfolio d’artiste</strong><span>Normand Laurin</span></a>
-          <a href="#centre-art"><strong>Plateforme culturelle</strong><span>Centre d’art d’Argenteuil</span></a>
-          <a href="#lartisane"><strong>Boutique en ligne</strong><span>L’Artisane</span></a>
-        </nav>
+    <section id="expertise" class="shell expertise" aria-labelledby="expertise-title">
+      <h2 id="expertise-title">Expertise</h2>
+      <div class="expertise-grid">
+        <article>
+          <h3>Interfaces web sur mesure</h3>
+          <p>Des interfaces codées sur mesure pour rendre vos contenus plus faciles à explorer, avec une navigation claire et des interactions adaptées au mobile.</p>
+        </article>
+        <article>
+          <h3>Back-end et outils d’administration</h3>
+          <p>Programmation de la logique métier et des bases de données. Applications internes et tableaux de bord sur mesure pour classer des œuvres, mettre à jour un catalogue ou gérer des dossiers de membres.</p>
+        </article>
+        <article>
+          <h3>Intégrations et automatisation</h3>
+          <p>Connexion de vos outils par API et automatisation des tâches répétitives, des imports de catalogue au traitement des données.</p>
+        </article>
       </div>
     </section>
-    <section id="portfolio" class="editorial-portfolio" aria-labelledby="portfolio-heading">
-      <div class="portfolio-inner">
-        <h2 id="portfolio-heading">Projets <em>sélectionnés.</em></h2>
+    <section id="portfolio" class="work-section" aria-labelledby="portfolio-heading">
+      <div class="shell">
+        <h2 id="portfolio-heading">Réalisations</h2>
         <Portfolio />
       </div>
     </section>
+    <section class="shell contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Un projet en tête?</h2>
+      <button class="primary" type="button" on:click={(event) => openDrawer('contact', event.currentTarget)}>Parlons de votre projet</button>
+    </section>
   </main>
-  <footer class="editorial-footer">
-    <a href="#top">JSROY.dev</a>
+  <footer class="portfolio-footer">
+    <div class="shell footer-inner">
+      <p>Jean-Sébastien Roy <span>Développeur web indépendant</span></p>
+      <a class="text-link" href="#top">Haut de page</a>
+    </div>
   </footer>
 </div>
 
@@ -99,16 +92,4 @@
   on:closed={finishClosing}
 >
   <Contact isOpen={activeDrawer === 'contact' && !isClosing} />
-</Drawer>
-<Drawer
-  title="Services"
-  drawerName="services"
-  titleId="servicesTitle"
-  closeLabel="Fermer le panneau Services"
-  isOpen={activeDrawer === 'services' && !isClosing}
-  returnFocusTo={activeDrawer === 'services' ? drawerOpener : null}
-  on:close={closeDrawer}
-  on:closed={finishClosing}
->
-  <Services on:contact={openContactFromServices} />
 </Drawer>
