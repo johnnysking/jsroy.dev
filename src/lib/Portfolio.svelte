@@ -23,7 +23,14 @@
     {@const desktop = preview(id, 'desktop') ?? project.image}
     {@const mobile = preview(id, 'mobile')}
     <article class="work-project" class:featured={index === 0} id={ids[index]} aria-labelledby={ids[index] + '-title'}>
-      <div class="work-preview" class:paired={Boolean(mobile)}>
+      <a
+        class="work-preview"
+        class:paired={Boolean(mobile)}
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={project.ariaLabel}
+      >
         <figure class="work-image">
           <div class="work-browser-bar" aria-hidden="true">
             <span class="work-browser-controls"><i></i><i></i><i></i></span>
@@ -38,7 +45,7 @@
             <img src={mobile} alt={'Capture mobile : ' + project.name} width="780" height="1520" loading="lazy" decoding="async" />
           </figure>
         {/if}
-      </div>
+      </a>
       <div class="work-copy">
         <p class="work-category">{categories[index]}</p>
         <h3 id={ids[index] + '-title'}>{project.name}</h3>
