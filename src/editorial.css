@@ -68,6 +68,9 @@ html { scroll-padding-top: 1rem; }
 .work-section { background: var(--panel); }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.2rem, 5vw, 5rem) clamp(1.25rem, 3vw, 3rem); margin-top: clamp(1.5rem, 4vw, 3.5rem); }
 .work-project { min-width: 0; scroll-margin-top: 1.5rem; }
+.work-preview { display: block; min-width: 0; text-decoration: none; }
+.work-preview:hover .work-image,
+.work-preview:focus-visible .work-image { border-color: var(--accent); }
 .work-image {
   overflow: hidden;
   background: #141414;
