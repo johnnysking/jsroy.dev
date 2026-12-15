@@ -63,4 +63,20 @@
       </div>
     </article>
   {/each}
+  <article class="work-project game-project" id="dernier-acces" aria-labelledby="dernier-acces-title">
+    <div class="work-copy">
+      <p class="work-category">Projet personnel · Jeu de stratégie dans le navigateur</p>
+      <h3 id="dernier-acces-title">Dernier accès</h3>
+      <p class="work-highlight">Du concept à la bêta privée</p>
+      <p>J’ai conçu et développé un jeu de stratégie pour des duels et des parties à trois. Le défi : garder la même partie facile à suivre, que les joueurs soient chacun sur leur appareil ou qu’ils se passent le même téléphone.</p>
+      <details>
+        <summary>Détails du développement</summary>
+        <ul>
+          <li>En ligne, on peut choisir un monde avant d’inviter ses amis, ou choisir ses amis d’abord.</li>
+          <li>Sur un seul téléphone, un écran indique à qui passer l’appareil sans révéler la prochaine main.</li>
+          <li>Le plateau propose une vue 3D et une vue 2D.</li>
+        </ul>
+      </details>
+    </div>
+  </article>
 </div>

@@ -185,3 +185,11 @@ html { scroll-padding-top: 1rem; }
   }
   .work-preview.paired .work-phone { position: static; width: 100%; }
 }
+
+.game-project {
+  align-self: start;
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+}
+.game-project .work-copy { margin-top: 0; }
